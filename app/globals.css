@@ -1,0 +1,22 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer base {
+  :root {
+    --background: 345 60% 3%; --foreground: 38 62% 90%; --card: 345 70% 5%;
+    --primary: 40 70% 69%; --primary-foreground: 20 60% 6%;
+    --border: 40 70% 69%; --input: 40 70% 69%; --ring: 40 70% 69%;
+    --ruby: 350 80% 38%; --radius: 0.75rem;
+  }
+  * { @apply border-border/40; }
+  body { @apply bg-background text-foreground font-serif text-xl text-center overflow-x-hidden; }
+}
+@layer utilities {
+  .text-gold { background: linear-gradient(180deg,#fff1c9,#e8c27a 50%,#a8772f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .divider { @apply mx-auto my-5 h-px w-[70%] max-w-xs bg-gradient-to-r from-transparent via-primary to-transparent; }
+}
+.petal { position: fixed; top: -30px; z-index: 40; pointer-events: none; width: 14px; height: 18px; border-radius: 150% 0 150% 0; background: linear-gradient(135deg,#e0334f,#7a0a1c); animation: fall linear forwards; }
+@keyframes fall { to { transform: translate(var(--dx), 110vh) rotate(var(--r)); } }
+@keyframes float { 50% { transform: translateY(-10px); } }
+.float { animation: float 4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .petal { display: none; } .float { animation: none; } }
