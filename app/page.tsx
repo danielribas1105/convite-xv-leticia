@@ -31,7 +31,7 @@ export default function Page() {
         <Button onClick={enter}>Abrir convite</Button>
       </div>
 
-      <main className={`transition-opacity duration-[1500ms] ${open ? "opacity-100" : "opacity-0"}`}>
+      <main className={`transition-opacity ${open ? "opacity-100" : "opacity-0"}`}>
         <section className="mx-auto flex min-h-screen max-w-xl flex-col items-center justify-center px-5 pt-10">
           <p className="font-display text-sm uppercase tracking-[.3em] text-primary">{event.theme}</p>
           <button onClick={release} aria-label="Soltar pétalas" className="float my-4 rounded-full">
